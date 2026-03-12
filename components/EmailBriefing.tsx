@@ -21,7 +21,6 @@ export default function EmailBriefing() {
         headers: { Authorization: `Bearer ${(session as any).accessToken}` },
       });
       const { emails } = await emailRes.json();
-
       const analyzeRes = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -68,16 +67,17 @@ export default function EmailBriefing() {
         {!session ? (
           <div style={{ textAlign: "center", paddingTop: "80px" }}>
             <p style={{ color: "#8b8680", marginBottom: "32px", fontSize: "15px", lineHeight: 1.7 }}>
-              Connect your Gmail account to automatically fetch and rank your emails by priority.
+              Connect your email account to automatically fetch and rank your emails by priority.
             </p>
             <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
-  <button onClick={() => signIn("google")} style={{ background: "#c9a84c", color: "#0a0d14", border: "none", borderRadius: "6px", padding: "14px 36px", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "monospace" }}>
-    Connect Gmail
-  </button>
-  <button onClick={() => signIn("azure-ad")} style={{ background: "#0078d4", color: "#fff", border: "none", borderRadius: "6px", padding: "14px 36px", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "monospace" }}>
-    Connect Outlook
-  </button>
-</div>
+              <button onClick={() => signIn("google")} style={{ background: "#c9a84c", color: "#0a0d14", border: "none", borderRadius: "6px", padding: "14px 36px", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "monospace" }}>
+                Connect Gmail
+              </button>
+              <button onClick={() => signIn("azure-ad")} style={{ background: "#0078d4", color: "#fff", border: "none", borderRadius: "6px", padding: "14px 36px", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "monospace" }}>
+                Connect Outlook
+              </button>
+            </div>
+          </div>
         ) : results.length === 0 ? (
           <div>
             <p style={{ fontSize: "15px", color: "#8b8680", lineHeight: 1.7, marginBottom: "28px" }}>
